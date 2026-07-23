@@ -1,108 +1,124 @@
-<div align="center">
+<!-- BEAUTIFIED -->
 
-<img src="assets/logo.png" alt="BBT Automator" width="96" height="96" />
+<p align="center">
+  <img src="assets/logo.png" alt="BBT Automator" width="96" height="96" />
+</p>
 
-# BBT Automator
+<h1 align="center">BBT Automator</h1>
 
-**编排 BitBrowser 指纹浏览器的桌面自动化工作台**<br/>
-**Desktop automation workbench for BitBrowser fingerprint profiles**
+<p align="center">
+  <strong>Desktop workflow automation for recording, validating, and replaying browser tasks across local BitBrowser profiles.</strong>
+  <br />
+  <em>Local-first · Visual workflows · Guarded batch execution · Evidence-driven diagnostics</em>
+</p>
 
-[![Latest Release](https://img.shields.io/github/v/release/lwx25799/bitbrowser-tool-releases?label=latest&color=24C8DB)](https://github.com/lwx25799/bitbrowser-tool-releases/releases/latest)
-![Windows](https://img.shields.io/badge/Windows-x64-0078D6?logo=windows&logoColor=white)
-![macOS](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?logo=apple&logoColor=white)
-![License](https://img.shields.io/badge/license-Proprietary-red)
+<p align="center">
+  <a href="#quick-start"><img src="https://img.shields.io/badge/Quick_Start-0F766E?style=for-the-badge" alt="Quick Start" /></a>
+  <a href="https://github.com/lwx25799/bitbrowser-tool-releases/releases/latest"><img src="https://img.shields.io/badge/Download-2563EB?style=for-the-badge" alt="Download" /></a>
+  <a href="https://github.com/lwx25799/bitbrowser-tool-releases/releases"><img src="https://img.shields.io/badge/Release_Notes-7C3AED?style=for-the-badge" alt="Release Notes" /></a>
+</p>
 
-[下载 / Download](https://github.com/lwx25799/bitbrowser-tool-releases/releases/latest) ·
-[安装 / Install](#安装--installation) ·
-[更新日志 / Changelog](https://github.com/lwx25799/bitbrowser-tool-releases/releases)
+<p align="center">
+  <a href="https://github.com/lwx25799/bitbrowser-tool-releases/releases/latest"><img src="https://img.shields.io/github/v/release/lwx25799/bitbrowser-tool-releases?style=flat&amp;label=release" alt="Latest Release" /></a>
+  <img src="https://img.shields.io/badge/license-Source_Available-F59E0B?style=flat" alt="Source Available License" />
+  <img src="https://img.shields.io/badge/Windows-x64_%7C_ARM64-0078D6?style=flat&amp;logo=windows&amp;logoColor=white" alt="Windows x64 and ARM64" />
+  <img src="https://img.shields.io/badge/macOS-Apple_Silicon-000000?style=flat&amp;logo=apple&amp;logoColor=white" alt="macOS Apple Silicon" />
+</p>
 
-</div>
+<p align="center">
+  English · <a href="README-zh.md">中文</a>
+</p>
+
+> [!NOTE]
+> This is the official BBT Automator release repository. It distributes installers, update signatures, the `latest.json` updater manifest, and release notes. Source code and development guides are maintained separately and are not mirrored here.
+
+## Features
+
+| Feature | Description |
+| --- | --- |
+| Local profile orchestration | Connects to the loopback-only BitBrowser Local API to list, filter, open, close, and arrange existing profiles without editing their fingerprint or proxy configuration. |
+| Recorder and visual workbench | Records real page actions through Playwright over CDP and lets you edit linear or graph workflows, including locators, values, targets, branches, loops, and manual-takeover steps. |
+| Enforced execution gates | Requires side-effect-free dry-resolve and a current single-profile dry-run approval before batch execution can start. |
+| Per-profile data and secrets | Imports Excel or CSV variable rows, supports values from variables, secrets, previous outputs, and manual input, and encrypts secrets at rest. |
+| Failure-isolated batch runs | Schedules profiles through locks and worker slots so one profile failure does not stop unrelated profiles; concurrency guidance and window arrangement are built in. |
+| Evidence and recovery | Captures redacted network evidence and preserves structured reports, logs, screenshots, run records, checkpoints, and redacted debug exports for diagnosis and controlled resume. |
+
+## Quick Start
+
+### Requirements
+
+- Install and start the BitBrowser desktop client.
+- Enable BitBrowser Local API.
+- Use Windows x64, Windows ARM64, or macOS on Apple Silicon.
+
+### Download and install
+
+Download the current installer from the [latest release](https://github.com/lwx25799/bitbrowser-tool-releases/releases/latest).
+
+| Platform | Release asset | Installation |
+| --- | --- | --- |
+| Windows x64 | File ending in `_x64-setup.exe` | Run the matching NSIS installer. |
+| Windows ARM64 | File ending in `_arm64-setup.exe` | Run the matching NSIS installer. |
+| macOS Apple Silicon | File ending in `_aarch64.dmg` | Open the DMG and drag **BBT Automator** into Applications. |
+
+The current macOS release is ad-hoc signed and is not notarized. If Gatekeeper blocks the first launch, review and allow the app from **System Settings → Privacy & Security**.
+
+The current release matrix does not produce Intel macOS or Linux installers. BBT Automator works with profiles already managed by BitBrowser; it does not replace the BitBrowser client.
+
+## Usage
+
+### Connect and select profiles
+
+Open **BitBrowser Environments**, connect to the local client, refresh the profile list, and narrow the target set by group, status, or search. The default endpoint is `http://127.0.0.1:54345`.
+
+### Record and edit a workflow
+
+Create a workflow, choose one test profile, record the browser actions, and review the generated steps. The workbench supports ordinary pages, tabs, extension pages or popups, data extraction, screenshots, page-context HTTP requests, graph branches, loops, and manual takeover.
+
+### Pass the execution gates
+
+Run **Verify sample** to perform dry-resolve without click, fill, select, upload, or submit side effects. A failed report blocks execution. A warning requires explicit confirmation before a single-profile dry run, while batch execution requires a valid dry-run approval for the current workflow hash and variable-set content.
+
+### Run the batch and inspect evidence
+
+Select the run profiles and concurrency, then start the approved workflow. Results remain isolated per profile. Use run logs, validation reports, screenshots, and checkpoints to diagnose failures or decide whether a resume is safe.
+
+## Configuration
+
+Runtime settings are stored in the operating system's application-data directory and are edited through the app.
+
+| Setting | Purpose | Default |
+| --- | --- | --- |
+| BitBrowser Local API host | Restricts provider access to the local machine | `127.0.0.1` |
+| BitBrowser Local API port | Selects the local BitBrowser service port | `54345` |
+| Interface language | Selects English or Simplified Chinese UI text | `en-US` |
+| Theme | Selects light or dark workspace styling | `light` |
+| Window auto-arrange | Tiles BitBrowser windows after open, close, and batch operations | `on` |
+| Batch open mode | Uses BitBrowser's queue for paced profile launches | `safe` |
+| Batch open concurrency | Derives a machine-aware launch limit or accepts an explicit value | `auto` |
+| Update mode | Leaves update checks under explicit user control | `manual` |
+| Close behavior | Asks whether the app should exit or remain available | `ask` |
+
+## Updates and Release Notes
+
+Update checks default to manual. Packaged builds can read the signed updater manifest from this repository, and automatic startup checks can be enabled in the app settings.
+
+- [Latest installer](https://github.com/lwx25799/bitbrowser-tool-releases/releases/latest)
+- [All releases and changelogs](https://github.com/lwx25799/bitbrowser-tool-releases/releases)
+
+## Local Data and Security
+
+- BBT Automator talks to BitBrowser through the loopback-only Local API.
+- Workflows, approvals, run records, settings, and evidence remain in the local application-data directory.
+- Saved secrets are encrypted at rest and are decrypted only at the minimum execution boundary that needs them.
+- Redacted debug exports are scanned before writing and fail closed when sensitive content is detected.
+
+## License
+
+BBT Automator is distributed under the **BBT Automator Source Available License**. It is source available, not open source. Commercial use requires a separately negotiated commercial license. The legal texts supplied with the source distribution are Version 1.0 attorney-review drafts.
 
 ---
 
-> **关于本仓库 / About this repository**
->
-> 这是 BBT Automator 的**官方发布仓库**，仅用于分发各平台安装包与自动更新清单（`latest.json`）。**源代码不在此仓库，且为专有软件（保留所有权利）。**
->
-> This is the **official release repository** for BBT Automator. It hosts platform installers and the auto-update manifest (`latest.json`) only. **Source code is not published here; the software is proprietary (all rights reserved).**
-
-## 简介 / Overview
-
-**BBT Automator** 是一款桌面应用，连接你本机已安装的 [BitBrowser](https://www.bitbrowser.cn/)（指纹浏览器），把重复的网页操作录制成可视化工作流，校验后在多个浏览器环境上批量回放执行。
-
-**BBT Automator** is a desktop app that connects to your local [BitBrowser](https://www.bitbrowser.cn/) (anti-detect browser) install, records repetitive web actions into visual workflows, and replays them across multiple browser profiles after validation.
-
-## 功能 / Features
-
-| 中文 | English |
-| --- | --- |
-| 连接并管理本机已有 BitBrowser 环境（读取 / 打开 / 关闭） | Connect and manage existing local BitBrowser profiles (list / open / close) |
-| 录制浏览器操作，支持实时回看 | Record browser actions with live preview |
-| 可视化流程图编辑，配套脚本/代码视图 | Visual flow-graph editor with a companion code view |
-| 先校验、再试运行、最后批量多环境执行 | Validate, dry-run, then batch-run across profiles |
-| 工作流模板与崩溃恢复 | Workflow templates and crash recovery |
-| Windows 与 macOS 内置自动更新 | Built-in auto-update on Windows and macOS |
-
-## 下载 / Download
-
-前往 **[最新发布页 / Latest release](https://github.com/lwx25799/bitbrowser-tool-releases/releases/latest)**，按平台选择安装包：
-
-Head to the **[latest release](https://github.com/lwx25799/bitbrowser-tool-releases/releases/latest)** and pick the installer for your platform:
-
-| 平台 / Platform | 文件 / Asset |
-| --- | --- |
-| Windows 10/11 (x64) | `BBT.Automator_<版本>_x64-setup.exe` |
-| macOS (Apple Silicon / M 系列) | `BBT.Automator_<版本>_aarch64.dmg` |
-
-> 暂不支持 Intel 芯片的 Mac 与 Linux。<br/>
-> Intel-based Macs and Linux are not supported yet.
-
-## 系统要求 / Requirements
-
-- 本机已安装并运行 **BitBrowser** 客户端（BBT Automator 通过其本地 API 工作）。<br/>
-  A running local **BitBrowser** client — BBT Automator talks to its Local API.
-- **Windows** 10 / 11（64 位），或 **macOS** on Apple Silicon（M1 及以上）。<br/>
-  **Windows** 10/11 (64-bit), or **macOS** on Apple Silicon (M1 or later).
-
-## 安装 / Installation
-
-### Windows
-
-下载并运行 `*_x64-setup.exe`，按提示完成安装。<br/>
-Download and run the `*_x64-setup.exe` installer, then follow the prompts.
-
-### macOS (Apple Silicon)
-
-1. 下载 `*_aarch64.dmg`，打开后将 **BBT Automator** 拖入「应用程序」。<br/>
-   Open the `*_aarch64.dmg` and drag **BBT Automator** into Applications.
-2. 当前 macOS 版本为 **ad-hoc 签名、未经 Apple 公证**，首次打开会被系统拦截。任选其一放行：<br/>
-   The macOS build is **ad-hoc signed and not notarized**, so the first launch is blocked. Allow it either way:
-   - 「系统设置 → 隐私与安全性」，找到被拦截的提示并点 **仍要打开**；或<br/>
-     System Settings → Privacy & Security → click **Open Anyway**; or
-   - 在终端执行 / run in Terminal:
-     ```bash
-     xattr -cr "/Applications/BBT Automator.app"
-     ```
-
-## 自动更新 / Auto-update
-
-应用内置更新器，会从本仓库的 `latest.json` 检查新版本并提示升级，无需手动重新下载。<br/>
-The app ships with a built-in updater that checks `latest.json` in this repository and prompts you to upgrade — no manual re-download needed.
-
-## 更新日志 / Changelog
-
-每个版本的具体变更见对应的 **[Release 说明](https://github.com/lwx25799/bitbrowser-tool-releases/releases)**。<br/>
-Per-version changes are documented on the **[Releases page](https://github.com/lwx25799/bitbrowser-tool-releases/releases)**.
-
-## 许可 / License
-
-专有软件，版权所有 **© 2026 lwx25799，保留所有权利**。本仓库仅用于分发可执行安装包；未经版权人书面许可，不授予使用、复制、修改或再分发源代码的任何权利。
-
-Proprietary software. **© 2026 lwx25799. All rights reserved.** This repository distributes executable installers only; no rights to use, copy, modify, or redistribute the source code are granted without the copyright holder's written permission.
-
----
-
-<div align="center">
-BitBrowser 为其各自所有者的产品，与 BBT Automator 相互独立。<br/>
-BitBrowser is a product of its respective owner and is independent of BBT Automator.
-</div>
+<p align="center">
+  BitBrowser is owned by its rights holder and is not affiliated with BBT Automator.
+</p>
