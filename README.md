@@ -61,7 +61,21 @@ Download the current installer from the [latest release](https://github.com/lwx2
 | Windows ARM64 | File ending in `_arm64-setup.exe` | Run the matching NSIS installer. |
 | macOS Apple Silicon | File ending in `_aarch64.dmg` | Open the DMG and drag **BBT Automator** into Applications. |
 
-The current macOS release is ad-hoc signed and is not notarized. If Gatekeeper blocks the first launch, review and allow the app from **System Settings → Privacy & Security**.
+The current macOS release is ad-hoc signed and is not notarized. If Gatekeeper blocks the first launch, first try to open the app, then go to **System Settings → Privacy & Security** and click **Open Anyway**.
+
+If you downloaded the installer from the official release page, you can remove the quarantine attribute from this app only:
+
+```bash
+xattr -dr com.apple.quarantine "/Applications/BBT Automator.app"
+```
+
+If macOS reports insufficient permissions, run:
+
+```bash
+sudo xattr -dr com.apple.quarantine "/Applications/BBT Automator.app"
+```
+
+This command removes only the quarantine attribute from **BBT Automator**. It does not repair a damaged app and does not replace verifying that the installer came from the official release page.
 
 The current release matrix does not produce Intel macOS or Linux installers. BBT Automator works with profiles already managed by BitBrowser; it does not replace the BitBrowser client.
 

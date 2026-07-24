@@ -61,7 +61,21 @@
 | Windows ARM64 | 文件名以 `_arm64-setup.exe` 结尾 | 运行对应的 NSIS 安装程序。 |
 | macOS Apple Silicon | 文件名以 `_aarch64.dmg` 结尾 | 打开 DMG，将 **BBT Automator** 拖入「应用程序」。 |
 
-当前 macOS 发布版本使用 ad-hoc 签名且未经 Apple 公证。如果首次打开被 Gatekeeper 拦截，请在「系统设置 → 隐私与安全性」中确认并放行。
+当前 macOS 发布版本使用 ad-hoc 签名且未经 Apple 公证。如果首次打开被 Gatekeeper 拦截，请先尝试打开应用，再前往「系统设置 → 隐私与安全性」，点击「仍要打开」。
+
+如果确认安装包下载自官方发布页，也可以只移除该应用的隔离属性：
+
+```bash
+xattr -dr com.apple.quarantine "/Applications/BBT Automator.app"
+```
+
+如果 macOS 提示权限不足，请运行：
+
+```bash
+sudo xattr -dr com.apple.quarantine "/Applications/BBT Automator.app"
+```
+
+该命令只移除 **BBT Automator** 的隔离属性，不会修复已损坏的应用，也不能替代对安装包官方来源的核验。
 
 当前发布矩阵不生成 Intel macOS 或 Linux 安装包。BBT Automator 配合 BitBrowser 已有环境工作，不替代 BitBrowser 客户端。
 
